@@ -5,8 +5,10 @@
   - Source: https://lottiefiles.com/illustratemotionstudio
   - Author: Bilal Naseer
   - Licence: Lottie Simple License
-- `assets/rive/<file>.riv`
-  - Source: (https://cdn.rive.app/animations/vehicles.riv)
+- `assets/rive/vehicles.riv`
+  - Source: https://cdn.rive.app/animations/vehicles.riv
+  - Author: Rive (official documentation sample)
+  - Licence: Rive sample asset for learning/testing (MIT runtime / Rive community CC BY terms)
 
 ## Part 1: Setup
 - **First question of the decision tree** ✔: Is my animation more like a drawing? Does my animation involve layout movement far beyond standard primitives like rows and columns?.

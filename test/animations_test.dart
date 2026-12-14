@@ -72,10 +72,11 @@ void main() {
     expect(containerSize.width, 200);
   });
 
-  testWidgets('AnimatedListDemo adds Item 4 and deletes it', (tester) async {
+   testWidgets('AnimatedListDemo adds Item 4 and deletes it', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: AnimatedListDemo()));
 
     await tester.tap(find.byType(FloatingActionButton));
+    await tester.pump();
     await tester.pump(const Duration(milliseconds: 150));
     expect(find.text('Item 4'), findsOneWidget);
 
@@ -89,7 +90,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Item 4'), findsNothing);
   });
-
   testWidgets('HeroDemo opens detail screen with box-0 app bar', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: HeroDemo()));
 
