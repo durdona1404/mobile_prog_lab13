@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:motion_lab/demos/explicit_demo.dart';
-import 'package:motion_lab/demos/implicit_demo.dart';
-import 'package:motion_lab/demos/staggered_demo.dart';
+import 'package:mobile_prog_lab13/demos/explicit_demo.dart';
+import 'package:mobile_prog_lab13/demos/implicit_demo.dart';
+import 'package:mobile_prog_lab13/demos/staggered_demo.dart';
+import 'package:mobile_prog_lab13/demos/animated_list_demo.dart';
+import 'package:mobile_prog_lab13/demos/custom_demo.dart';
+import 'package:mobile_prog_lab13/demos/hero_demo.dart';
+import 'package:mobile_prog_lab13/widgets/ring_painter.dart';
+import 'package:mobile_prog_lab13/widgets/wave_painter.dart';
 
 void main() {
   // T7 Test 1
@@ -66,4 +71,48 @@ void main() {
     );
     expect(containerSize.width, 200);
   });
+
+  testWidgets('AnimatedListDemo adds Item 4 and deletes it', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: AnimatedListDemo()));
+
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pump(const Duration(milliseconds: 150));
+    expect(find.text('Item 4'), findsOneWidget);
+
+    final item4Tile = find.ancestor(
+      of: find.text('Item 4'),
+      matching: find.byType(ListTile),
+    );
+    await tester.tap(
+      find.descendant(of: item4Tile, matching: find.byIcon(Icons.delete)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Item 4'), findsNothing);
+  });
+
+  testWidgets('HeroDemo opens detail screen with box-0 app bar', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: HeroDemo()));
+
+    await tester.tap(find.byType(Hero).first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('box-0'), findsOneWidget);
+  });
+
+  // --- Part 5 tests (T20) ---
+  test('RingPainter.shouldRepaint compares progress', () {
+    expect(RingPainter(0.5).shouldRepaint(RingPainter(0.5)), isFalse);
+    expect(RingPainter(0.5).shouldRepaint(RingPainter(0.75)), isTrue);
+  });
+
+  testWidgets('CustomDemo pumps for 1 second and contains WavePainter', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: CustomDemo()));
+    await tester.pump(const Duration(seconds: 1));
+
+    final hasWavePainter = tester
+        .widgetList<CustomPaint>(find.byType(CustomPaint))
+        .any((cp) => cp.painter is WavePainter);
+    expect(hasWavePainter, isTrue);
+  });
+
 }

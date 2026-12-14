@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart' show timeDilation;
 
+import 'demos/animated_list_demo.dart';
+import 'demos/custom_demo.dart';
+import 'demos/designer_demo.dart';
 import 'demos/explicit_demo.dart';
+import 'demos/hero_demo.dart';
 import 'demos/implicit_demo.dart';
 import 'demos/physics_demo.dart';
+import 'demos/precanned_demo.dart';
 import 'demos/staggered_demo.dart';
 import 'demos/staggered_list_demo.dart';
 import 'demos/tween_demo.dart';
 
 void main() {
-  timeDilation = 1.0; // Set to 5.0 to inspect animations in slow motion
+  timeDilation = 1.0;
   runApp(const MotionLabApp());
 }
 
@@ -36,17 +41,17 @@ class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   static final demos = <Demo>[
-    Demo('1 Tween', (_) => const TweenDemo()),
-    Demo('2 Physics', (_) => const PhysicsDemo()),
-    Demo('3 Pre-canned', (_) => const Placeholder()),
-    Demo('4 Implicit', (_) => const ImplicitDemo()),
-    Demo('5 Explicit', (_) => const ExplicitDemo()),
-    Demo('6 Custom', (_) => const Placeholder()),
-    Demo('7 Lottie / Rive', (_) => const Placeholder()),
-    Demo('8 Shared element', (_) => const Placeholder()),
-    Demo('9 Staggered', (_) => const StaggeredDemo()),
-    Demo('9b Staggered list entrance', (_) => const StaggeredListDemo()),
-    Demo('10 Animated list', (_) => const Placeholder()),
+    Demo('1 · Tween', (_) => const TweenDemo()),
+    Demo('2 · Physics', (_) => const PhysicsDemo()),
+    Demo('3 · Pre-canned', (_) => const PrecannedDemo()),
+    Demo('4 · Implicit', (_) => const ImplicitDemo()),
+    Demo('5 · Explicit', (_) => const ExplicitDemo()),
+    Demo('6 · Custom', (_) => const CustomDemo()),
+    Demo('7 · Lottie / Rive', (_) => const DesignerDemo()),
+    Demo('8 · Shared element', (_) => const HeroDemo()),
+    Demo('9 · Staggered', (_) => const StaggeredDemo()),
+    Demo('9b · Staggered list entrance', (_) => const StaggeredListDemo()),
+    Demo('10 · Animated list', (_) => const AnimatedListDemo()),
   ];
 
   @override
